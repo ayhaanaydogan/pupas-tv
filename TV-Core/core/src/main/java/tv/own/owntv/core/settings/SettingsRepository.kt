@@ -1322,27 +1322,26 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
     /**
      * How the Movies & Series screens are framed. SEPARATE is the long-standing three-panel layout
-     * (categories, list/grid, preview). CINEMATIC is the default of a fresh install (owner 2026-10-02);
-     * an update keeps its layout, because [applyStageDefaults] writes SEPARATE where none was stored.
+     * (categories, list/grid, preview) and, in the TV build, the default: the category column stays open.
      * CINEMATIC draws the focused title's backdrop behind everything and is grid-only — [vodViewMode]
      * is left untouched while it is on, so switching back restores the user's List choice.
      * One setting for both sections: a layout preference is about how the user likes to browse.
      */
     enum class VodLayout { SEPARATE, CINEMATIC }
     val vodLayout: Flow<VodLayout> = prefsFlow { prefs ->
-        prefs[Keys.VOD_LAYOUT]?.let { runCatching { VodLayout.valueOf(it) }.getOrNull() } ?: VodLayout.CINEMATIC
+        storedVodLayout(prefs)
     }
     suspend fun setVodLayout(layout: VodLayout) {
         context.dataStore.edit { it[Keys.VOD_LAYOUT] = layout.name }
     }
 
     /**
-     * Live TV layout. STAGE (default for everyone, updates included) opens the categories as a sheet
-     * with Left; SEPARATE keeps a category column on screen beside the channel list and preview.
+     * Live TV layout. STAGE opens the categories as a sheet with Left; SEPARATE (the TV build's default)
+     * keeps a category column on screen beside the channel list and preview.
      */
     enum class LiveLayout { STAGE, SEPARATE }
     val liveLayout: Flow<LiveLayout> = prefsFlow { prefs ->
-        prefs[Keys.LIVE_LAYOUT]?.let { runCatching { LiveLayout.valueOf(it) }.getOrNull() } ?: LiveLayout.STAGE
+        storedLiveLayout(prefs)
     }
     suspend fun setLiveLayout(layout: LiveLayout) {
         context.dataStore.edit { it[Keys.LIVE_LAYOUT] = layout.name }
@@ -2748,8 +2747,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
      * The TV app's Stage UI starts everyone on its own defaults, once (owner, 2026-10-02): the rail
      * Docked · Compact · Fit (the old UI's navigation choices mean nothing in the new one), glass on
      * every surface at 50%, and the Stage background — a stored picture is removed. Movies & Series keep
-     * the layout an update had (SEPARATE, the old default, where none was stored); a fresh install —
-     * no active profile yet — gets the CINEMATIC default. TV only: the phone has its own look.
+     * their stored layout, SEPARATE where none was stored. TV only: the phone has its own look.
      */
     suspend fun applyStageDefaults(allSurfacesBits: Int) {
         var oldPicture: String? = null
@@ -3336,6 +3334,14 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     companion object {
         /** Glass opacity when glass is on: the Stage default and Reset (owner, 2026-10-02: 50%). */
         const val GLASS_ALPHA_DEFAULT_PCT = 50
+
+        /** TV build: SEPARATE unless the user chose otherwise. */
+        internal fun storedVodLayout(prefs: Preferences): VodLayout =
+            prefs[Keys.VOD_LAYOUT]?.let { runCatching { VodLayout.valueOf(it) }.getOrNull() } ?: VodLayout.SEPARATE
+
+        /** TV build: SEPARATE unless the user chose otherwise. */
+        internal fun storedLiveLayout(prefs: Preferences): LiveLayout =
+            prefs[Keys.LIVE_LAYOUT]?.let { runCatching { LiveLayout.valueOf(it) }.getOrNull() } ?: LiveLayout.SEPARATE
 
         /** The writes of [applyStageDefaults] (except the picture file), apart so a unit test can check them. */
         internal fun stageDefaults(prefs: MutablePreferences, allSurfacesBits: Int) {

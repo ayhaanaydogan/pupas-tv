@@ -40,10 +40,19 @@ class StageDefaultsTest {
     }
 
     @Test
-    fun `a fresh install leaves Movies to the Cinematic default`() {
+    fun `a fresh install opens Movies, Series and Live with the category column`() {
         val prefs = mutablePreferencesOf()
         SettingsRepository.stageDefaults(prefs, allSurfacesBits = 1)
         assertNull(prefs[Keys.VOD_LAYOUT])
         assertEquals("DOCKED", prefs[Keys.NAV_STYLE])
+        assertEquals(SettingsRepository.VodLayout.SEPARATE, SettingsRepository.storedVodLayout(prefs))
+        assertEquals(SettingsRepository.LiveLayout.SEPARATE, SettingsRepository.storedLiveLayout(prefs))
+    }
+
+    @Test
+    fun `a chosen layout wins over the default`() {
+        val prefs = mutablePreferencesOf(Keys.VOD_LAYOUT to "CINEMATIC", Keys.LIVE_LAYOUT to "STAGE")
+        assertEquals(SettingsRepository.VodLayout.CINEMATIC, SettingsRepository.storedVodLayout(prefs))
+        assertEquals(SettingsRepository.LiveLayout.STAGE, SettingsRepository.storedLiveLayout(prefs))
     }
 }
