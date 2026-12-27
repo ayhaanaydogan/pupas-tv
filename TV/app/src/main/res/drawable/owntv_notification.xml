@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV build: overrides the core library's OwnTV artwork (same resource name). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp" android:height="24dp" android:viewportWidth="56" android:viewportHeight="56">
+<group android:translateX="-23.3" android:translateY="-22.11" android:scaleX="0.95" android:scaleY="0.95"><path android:pathData="M45,30.5 L54,39 L63,30.5" android:strokeWidth="3.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFFFFFFF" ></path><path android:pathData="M39.5,39 H68.5 A9.5,9.5 0 0 1 78,48.5 V65.5 A9.5,9.5 0 0 1 68.5,75 H39.5 A9.5,9.5 0 0 1 30,65.5 V48.5 A9.5,9.5 0 0 1 39.5,39 Z" android:strokeWidth="4.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFFFFFFF" ></path><path android:pathData="M50.5,51 L60,57 L50.5,63 Z" android:fillColor="#FFFFFFFF" ></path><path android:pathData="M50.5,51 L60,57 L50.5,63 Z" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFFFFFFF" ></path></group>
+</vector>

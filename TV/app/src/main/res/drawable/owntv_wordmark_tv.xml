@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV build: overrides the core OwnTV wordmark (same resource name). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="988dp" android:height="182dp" android:viewportWidth="988" android:viewportHeight="182">
+<path android:pathData="M14,22 H166 M90,22 V162 M196,22 L262,162 L328,22" android:strokeColor="#FFFFFFFF" android:strokeWidth="36" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+</vector>

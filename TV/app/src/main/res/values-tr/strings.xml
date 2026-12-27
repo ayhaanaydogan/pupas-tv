@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_search_channels">Kanallarda ara…</string>
+    <string name="content_search_movies">Filmlerde ara…</string>
+    <string name="content_search_series">Dizilerde ara…</string>
+    <string name="more_fav_view_grouped">Gruplu</string>
+    <string name="more_fav_view_grid">Izgara</string>
+    <string name="content_filter_status">TMDB yılı ve puanı bilinen yapım sayısı: %1$d. Gerisi zamanla dolar.</string>
+    <string name="content_filter_year">Yıl</string>
+    <string name="content_filter_rating">TMDB puanı</string>
+    <string name="content_filter_any">Hepsi</string>
+    <string name="content_filter_year_value">İtibaren %1$d</string>
+    <string name="content_filter_rating_value">%1$d+</string>
+    <string name="more_play_link_title">Bağlantı oynat</string>
+    <string name="more_play_link_hint">Bir sayfanın veya yayının adresini yapıştırın. Sayfa arka planda açılır, oynattığı video burada oynatılır.</string>
+    <string name="more_play_link_placeholder">Sayfa veya yayın adresi</string>
+    <string name="more_play_link_play">Oynat</string>
+    <string name="more_play_link_cancel">İptal</string>
+    <string name="more_play_link_searching">Video aranıyor…</string>
+    <string name="more_play_link_invalid">Bu bir web adresi değil.</string>
+    <string name="more_play_link_nothing">Bu sayfada video bulunamadı.</string>
+</resources>

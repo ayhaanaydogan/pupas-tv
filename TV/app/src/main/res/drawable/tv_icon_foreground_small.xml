@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV build: the TV mark a little smaller inside the launcher's circle (it filled it edge to edge). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/tv_icon_foreground"
+    android:inset="14%" />

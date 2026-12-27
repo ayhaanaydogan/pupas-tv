@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_search_channels">Search channels\u2026</string>
+    <string name="content_search_movies">Search movies…</string>
+    <string name="content_search_series">Search series…</string>
+    <string name="more_fav_view_grouped">Grouped</string>
+    <string name="more_fav_view_grid">Grid</string>
+    <string name="content_filter_status">Titles with a TMDB year and rating so far: %1$d. The rest fill in over time.</string>
+    <string name="content_filter_year">Year</string>
+    <string name="content_filter_rating">TMDB rating</string>
+    <string name="content_filter_any">Any</string>
+    <string name="content_filter_year_value">From %1$d</string>
+    <string name="content_filter_rating_value">%1$d+</string>
+    <string name="more_play_link_title">Play a link</string>
+    <string name="more_play_link_hint">Paste the address of a page or a stream. The page is opened in the background and the video it plays is played here.</string>
+    <string name="more_play_link_placeholder">Page or stream address</string>
+    <string name="more_play_link_play">Play</string>
+    <string name="more_play_link_cancel">Cancel</string>
+    <string name="more_play_link_searching">Looking for the video…</string>
+    <string name="more_play_link_invalid">That is not a web address.</string>
+    <string name="more_play_link_nothing">No video found on that page.</string>
+</resources>
