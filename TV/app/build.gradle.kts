@@ -90,6 +90,14 @@ android {
             ?: ""
         buildConfigField("String", "TMDB_EDGE_KEY", "\"${edgeKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
 
+        // Built-in TMDB key. NEVER in the repo: build-tv.sh passes it from the macOS Keychain.
+        // Without it the field is blank and the app uses the default Worker. Anyone can extract it from an APK.
+        val tmdbKey = System.getenv("OWNTV_TMDB_KEY").orEmpty().trim()
+        require(tmdbKey.isEmpty() || Regex("[0-9a-fA-F]{32}").matches(tmdbKey)) {
+            "OWNTV_TMDB_KEY is not a TMDB v3 API key (32 hex characters)"
+        }
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbKey\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

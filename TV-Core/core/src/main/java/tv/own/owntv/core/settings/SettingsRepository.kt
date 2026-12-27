@@ -996,7 +996,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     val metadataConfigFlow: Flow<tv.own.owntv.core.metadata.MetadataConfig> = prefsFlow { p ->
         tv.own.owntv.core.metadata.MetadataConfig(
             mode = parseMetadataMode(p),
-            tmdbApiKey = p[Keys.TMDB_API_KEY] ?: "",
+            tmdbApiKey = tv.own.owntv.core.metadata.MetadataConfig.keyOrBuiltIn(p[Keys.TMDB_API_KEY]),
             customServerUrl = p[Keys.METADATA_SERVER_URL] ?: "",
             language = p[Keys.METADATA_LANGUAGE] ?: "tr-TR",
         )

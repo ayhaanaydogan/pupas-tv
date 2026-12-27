@@ -29,6 +29,12 @@ object CoreBuildInfo {
     var edgeKey: String = ""
 
     /**
+     * TMDB v3 key compiled into this build, used while the user has not entered one of their own.
+     * Blank is a supported configuration: the app then uses the default metadata Worker.
+     */
+    var tmdbKey: String = ""
+
+    /**
      * The host app's maintainer-only build switch. Core uses it for one Logcat trace and nothing
      * else; every piece of dev-tool *UI* lives in the app, where `BuildConfig.DEV_TOOLS` is still a
      * compile-time constant and R8 still removes the branch.

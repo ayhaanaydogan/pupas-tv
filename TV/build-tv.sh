@@ -8,7 +8,10 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 export KEYSTORE_FILE="$HOME/Documents/GitHub/Projeler/TV-signing/tv-release.jks" KEY_ALIAS=tv
 export KEYSTORE_PASSWORD="$(security find-generic-password -s tv-apk-keystore -a tv-release -w)"
 export KEY_PASSWORD="$KEYSTORE_PASSWORD"
-export VERSION_NAME="${VERSION_NAME:-5.1.0-tv4}"
+# Optional built-in TMDB key, also from the Keychain (service tv-tmdb-key); absent = built without one.
+export OWNTV_TMDB_KEY="${OWNTV_TMDB_KEY:-$(security find-generic-password -s tv-tmdb-key -w 2>/dev/null || true)}"
+[[ -n "$OWNTV_TMDB_KEY" ]] && echo "TMDB key: built in" || echo "TMDB key: none"
+export VERSION_NAME="${VERSION_NAME:-5.1.0-tv5}"
 ./gradlew --no-daemon -Powntv.corePath="$HOME/Documents/GitHub/Projeler/TV-Core" \
   :app:testStandardDebugUnitTest \
   --tests "tv.own.owntv.features.profiles.ProfileLaunchGateTest" \

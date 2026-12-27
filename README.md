@@ -9,7 +9,7 @@ Customised build of the [OwnTV](https://github.com/ahXN00/OwnTV) Android TV app,
 | `mac-tv-media` | Serves a Mac folder to the TV over HTTP | |
 
 This is a modified version: the source was changed between 2026-10 and 2026-12-27.
-It is the source of release `v5.1.0-tv4`.
+It is the source of release `v5.1.0-tv5`.
 
 ## Download
 
@@ -21,6 +21,8 @@ It cannot be installed over the official OwnTV, because the signature differs.
 Needs JDK 21 and the Android SDK. From `TV`:
 
     ./gradlew -Powntv.corePath="$PWD/../TV-Core" :app:assembleStandardRelease
+
+The releases contain no TMDB key. To build one in, set `OWNTV_TMDB_KEY` to your own TMDB v3 key (32 hex characters); anyone who has the APK can extract it, so do not share that APK.
 
 `TV/build-tv.sh` is the original build script; its paths and signing key belong to the maintainer's machine.
 

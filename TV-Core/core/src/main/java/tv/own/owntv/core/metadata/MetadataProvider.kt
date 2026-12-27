@@ -159,6 +159,10 @@ data class MetadataConfig(
     companion object {
         /** Sentinel [language] value meaning "follow the device locale". */
         const val LANGUAGE_AUTO = "auto"
+
+        /** The user's own key, or the key built into the app when they have not entered one. */
+        fun keyOrBuiltIn(stored: String?): String =
+            stored.orEmpty().ifBlank { tv.own.owntv.core.CoreBuildInfo.tmdbKey }
     }
 }
 
