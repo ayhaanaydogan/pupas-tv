@@ -26,6 +26,9 @@ import tv.own.owntv.core.di.dataModule
 import tv.own.owntv.di.appModule
 import tv.own.owntv.di.playerModule
 import tv.own.owntv.ui.theme.subtitleFontResource
+import kotlinx.coroutines.flow.emptyFlow
+import tv.own.owntv.core.network.DnsConfig
+import tv.own.owntv.core.network.DnsConfigHolder
 
 class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Configuration.Provider {
 
@@ -170,10 +173,17 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         // h2, and a poster grid opens dozens of requests to that one host at once. Over HTTP/1.1 those
         // queue behind OkHttp's per-host connection limit; over h2 they multiplex on a single connection.
         // Restore protocol negotiation for images only — the panel-facing client keeps its 1.1 pin.
-        val imageHttpClient = GlobalContext.get().get<OkHttpClient>()
+        val directClient = GlobalContext.get().get<OkHttpClient>()
             .newBuilder()
             .retryOnConnectionFailure(true)
             .protocols(listOf(Protocol.HTTP_2, Protocol.HTTP_1_1))
+            .build()
+        // TV build: photos still arrive on a network that blocks only TMDB's photo host (ImageHostFallback).
+        val otherDns = DnsConfigHolder(
+            emptyFlow(), DnsConfig(enabled = true, dohUrl = ImageHostFallback.DOH_URL), fallbackToSystem = false,
+        )
+        val imageHttpClient = directClient.newBuilder()
+            .addInterceptor(ImageHostFallback(directClient.newBuilder().dns(otherDns.dns).build()))
             .build()
         return ImageLoader.Builder(context)
             .components { add(OkHttpNetworkFetcherFactory(callFactory = { imageHttpClient })) }

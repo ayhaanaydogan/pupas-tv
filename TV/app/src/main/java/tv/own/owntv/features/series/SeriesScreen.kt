@@ -617,7 +617,7 @@ private fun SeriesGrid(
             val heroH = if (panelShares != null) maxHeight * (cinematicDetailsPct / 100f) else 264.mpx // TV build: was 464 (slimmer hero)
             val toolTop = 122.mpx + heroH
             Box(Modifier.fillMaxSize().then(if (categoriesOpen) Modifier.graphicsLayer { alpha = 0.36f } else Modifier)) {
-                VodCinematicBackdrop(titleInfo?.backgroundArt, series = true, Modifier.align(Alignment.TopEnd))
+                VodCinematicBackdrop(titleInfo?.backgroundArts.orEmpty(), series = true, Modifier.align(Alignment.TopEnd))
                 VodHeader(
                     section = stringResource(R.string.common_nav_series), category = headerLabel, count = vodCount(true, count),
                     showChevron = true, modifier = Modifier.padding(start = fx(84), top = 52.mpx).width(fx(900)),
@@ -724,7 +724,7 @@ private fun SeriesGrid(
                 )
             }
             // TV build: the focused title's backdrop large behind the page, as Local (Cinematic) draws it.
-            if (!locked) VodCinematicBackdrop(titleInfo?.backgroundArt, series = true, Modifier.align(Alignment.TopEnd))
+            if (!locked) VodCinematicBackdrop(titleInfo?.backgroundArts.orEmpty(), series = true, Modifier.align(Alignment.TopEnd))
             if (!locked) {
                 VodHeader(
                     section = stringResource(R.string.common_nav_series), category = headerLabel, count = vodCount(true, count),
@@ -1919,6 +1919,7 @@ internal fun seriesTitleInfo(
         backdropUrl = tv.own.owntv.core.metadata.MetadataImages.backdrop(meta?.backdropPath, size = "w1280")
             ?: series.backdropUrl?.takeIf { it.isNotBlank() },
         posterUrl = if (tmdbWins) tmdbPoster ?: providerPoster else providerPoster ?: tmdbPoster,
+        providerPosterUrl = providerPoster,
         year = if (tmdbWins) meta?.year ?: series.year else series.year ?: meta?.year,
         genres = jsonStringList(meta?.genresJson),
         runtimeSecs = null,

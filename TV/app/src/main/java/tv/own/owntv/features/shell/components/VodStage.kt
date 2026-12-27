@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -114,9 +115,22 @@ internal data class VodTitleInfo(
     val tags: List<String>,
     val plot: String?,
     val cast: List<CastMember>,
+    /** The playlist's own cover, when [posterUrl] is TMDB's. */
+    val providerPosterUrl: String? = null,
 ) {
-    /** TV build: what is drawn behind the page; without a backdrop (no TMDB match) the cover stands in. */
-    val backgroundArt: String? get() = backdropUrl?.takeIf { it.isNotBlank() } ?: posterUrl?.takeIf { it.isNotBlank() }
+    /** TV build: what can be drawn behind the page, best first; the covers stand in for a missing backdrop. */
+    val backgroundArts: List<String> get() = listOfNotNull(backdropUrl, posterUrl, providerPosterUrl).filter { it.isNotBlank() }.distinct()
+}
+
+/** TV build: remembers pictures that failed to load, so the next one in line is drawn instead of nothing. */
+internal class ArtFallback {
+    private val failed = mutableStateMapOf<String, Boolean>()
+
+    fun pick(arts: List<String>): String? = arts.firstOrNull { it !in failed }
+
+    fun markFailed(url: String) {
+        failed[url] = true
+    }
 }
 
 /** A rating as the mockup writes it: one decimal, in the user's number format ("8.4", "8,4"). */
@@ -182,7 +196,9 @@ private const val BACKDROP_SETTLE_MS = 260L
  * the page on its left (34%) and bottom (38%), under the left and bottom washes so the hero always reads.
  */
 @Composable
-internal fun VodCinematicBackdrop(url: String?, series: Boolean, modifier: Modifier = Modifier) {
+internal fun VodCinematicBackdrop(arts: List<String>, series: Boolean, modifier: Modifier = Modifier) {
+    val fallback = remember { ArtFallback() }
+    val url = fallback.pick(arts)
     var settled by remember { mutableStateOf(url) }
     // Art already shown once is in the image cache: it swaps at once; only new art waits the settle.
     val seen = remember { HashSet<String>() }
@@ -200,7 +216,10 @@ internal fun VodCinematicBackdrop(url: String?, series: Boolean, modifier: Modif
     Box(modifier.fillMaxWidth(1400f / 1920f).aspectRatio(1400f / 720f).dissolveEdges(left = 0.34f, bottom = 0.38f)) {
         Crossfade(targetState = settled, animationSpec = ownTvTween(420), label = "vodBackdrop") { u ->
             if (!u.isNullOrBlank()) {
-                AsyncImage(model = u, contentDescription = null, contentScale = ContentScale.Crop, alignment = focus, modifier = Modifier.fillMaxSize())
+                AsyncImage(
+                    model = u, contentDescription = null, contentScale = ContentScale.Crop, alignment = focus,
+                    onState = { if (it is AsyncImagePainter.State.Error) fallback.markFailed(u) }, modifier = Modifier.fillMaxSize(),
+                )
             }
         }
         Box(
@@ -347,11 +366,13 @@ internal fun VodDetailsCard(info: VodTitleInfo?, hints: List<Pair<String, String
         if (info != null) {
             Column(Modifier.fillMaxWidth().clipToBounds()) {
                 Box(Modifier.fillMaxWidth().height(230.mpx).clip(RoundedCornerShape(20.mpx)).background(Color.Black.copy(alpha = 0.3f))) {
-                    val art = info.backdropUrl ?: info.posterUrl
-                    if (!art.isNullOrBlank()) {
+                    val fallback = remember { ArtFallback() }
+                    val art = fallback.pick(info.backgroundArts)
+                    if (art != null) {
                         AsyncImage(
                             model = art, contentDescription = null, contentScale = ContentScale.Crop,
-                            alignment = BiasAlignment(if (series) 1f else -0.4f, -0.2f), modifier = Modifier.fillMaxSize(),
+                            alignment = BiasAlignment(if (series) 1f else -0.4f, -0.2f),
+                            onState = { if (it is AsyncImagePainter.State.Error) fallback.markFailed(art) }, modifier = Modifier.fillMaxSize(),
                         )
                     }
                     Box(Modifier.fillMaxSize().gradientWash(true, 0f to Color.Transparent, 0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.7f)))
@@ -425,11 +446,13 @@ internal fun VodDetailsPanel(
         return
     }
     Box(modifier.clip(shape).background(Color(0xFF0F1518))) {
-        Crossfade(targetState = info?.backdropUrl ?: info?.posterUrl, animationSpec = ownTvTween(320), label = "vodPanelArt") { art ->
+        val fallback = remember { ArtFallback() }
+        Crossfade(targetState = info?.let { fallback.pick(it.backgroundArts) }, animationSpec = ownTvTween(320), label = "vodPanelArt") { art ->
             if (!art.isNullOrBlank()) {
                 AsyncImage(
                     model = art, contentDescription = null, contentScale = ContentScale.Crop,
-                    alignment = BiasAlignment(if (series) 1f else 0.3f, -0.2f), modifier = Modifier.fillMaxSize(),
+                    alignment = BiasAlignment(if (series) 1f else 0.3f, -0.2f),
+                    onState = { if (it is AsyncImagePainter.State.Error) fallback.markFailed(art) }, modifier = Modifier.fillMaxSize(),
                 )
             }
         }

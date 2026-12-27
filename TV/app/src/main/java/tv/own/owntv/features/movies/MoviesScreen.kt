@@ -622,7 +622,7 @@ fun MoviesScreen(
             }
             val toolTop = 122.mpx + heroH
             Box(Modifier.fillMaxSize().then(if (categoriesOpen) Modifier.graphicsLayer { alpha = 0.36f } else Modifier)) {
-                VodCinematicBackdrop(titleInfo?.backgroundArt, series = false, Modifier.align(Alignment.TopEnd))
+                VodCinematicBackdrop(titleInfo?.backgroundArts.orEmpty(), series = false, Modifier.align(Alignment.TopEnd))
                 VodHeader(
                     section = sectionName, category = headerLabel, count = vodCount(false, count),
                     showChevron = true, modifier = Modifier.padding(start = fx(84), top = 52.mpx).width(fx(900)),
@@ -729,7 +729,7 @@ fun MoviesScreen(
                 )
             }
             // TV build: the focused title's backdrop large behind the page, as Local (Cinematic) draws it.
-            if (!locked) VodCinematicBackdrop(titleInfo?.backgroundArt, series = false, Modifier.align(Alignment.TopEnd))
+            if (!locked) VodCinematicBackdrop(titleInfo?.backgroundArts.orEmpty(), series = false, Modifier.align(Alignment.TopEnd))
             if (!locked) {
                 VodHeader(
                     section = sectionName, category = headerLabel, count = vodCount(false, count),
@@ -1293,6 +1293,7 @@ internal fun movieTitleInfo(
         backdropUrl = tv.own.owntv.core.metadata.MetadataImages.backdrop(meta?.backdropPath, size = "w1280")
             ?: movie.backdropUrl?.takeIf { it.isNotBlank() },
         posterUrl = if (tmdbWins) tmdbPoster ?: providerPoster else providerPoster ?: tmdbPoster,
+        providerPosterUrl = providerPoster,
         year = if (tmdbWins) meta?.year ?: movie.year else movie.year ?: meta?.year,
         genres = jsonList(meta?.genresJson),
         runtimeSecs = movie.durationSecs?.takeIf { it > 0 },

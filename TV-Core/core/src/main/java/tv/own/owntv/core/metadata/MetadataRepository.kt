@@ -63,9 +63,11 @@ class MetadataRepository(
     /**
      * A cached row is only usable if its cast is in the current format. Rows written before cast photos
      * existed hold names only and can never render a photo, so they are treated as stale and re-fetched
-     * the next time that title is opened — once each, spread across normal browsing.
+     * the next time that title is opened — once each, spread across normal browsing. The same goes for
+     * a row whose details request failed ([isSearchHitOnly]).
      */
-    private fun MetadataCacheEntity.isUsable(): Boolean = !MetadataCast.isLegacyFormat(castJson)
+    private fun MetadataCacheEntity.isUsable(): Boolean =
+        !MetadataCast.isLegacyFormat(castJson) && !isSearchHitOnly()
 
     /**
      * Resolve TMDB metadata for a movie. Returns the cached row (fresh or freshly fetched), or null when
@@ -749,3 +751,13 @@ class MetadataRepository(
             if (includeAdult) localKey else "$localKey:kids"
     }
 }
+
+/**
+ * True for a movie or show row written from the search hit alone because its details request failed: it
+ * has the text but no backdrop, and nothing else that only the details carry. Kept as good, it would
+ * leave the title without its picture until the cache expires.
+ */
+internal fun MetadataCacheEntity.isSearchHitOnly(): Boolean =
+    (type == MetadataRepository.TYPE_MOVIE || type == MetadataRepository.TYPE_TV) &&
+        backdropPath == null && imdbId == null && rating == null && genresJson == null &&
+        castJson == null && originalLanguage == null

@@ -11,11 +11,12 @@ export KEY_PASSWORD="$KEYSTORE_PASSWORD"
 # Optional built-in TMDB key, also from the Keychain (service tv-tmdb-key); absent = built without one.
 export OWNTV_TMDB_KEY="${OWNTV_TMDB_KEY:-$(security find-generic-password -s tv-tmdb-key -w 2>/dev/null || true)}"
 [[ -n "$OWNTV_TMDB_KEY" ]] && echo "TMDB key: built in" || echo "TMDB key: none"
-export VERSION_NAME="${VERSION_NAME:-5.1.0-tv6}"
+export VERSION_NAME="${VERSION_NAME:-5.1.0-tv7}"
 ./gradlew --no-daemon -Powntv.corePath="$HOME/Documents/GitHub/Projeler/TV-Core" \
   :app:testStandardDebugUnitTest \
   --tests "tv.own.owntv.features.profiles.ProfileLaunchGateTest" \
   --tests "tv.own.owntv.features.movies.MacLibraryTest" \
+  --tests "tv.own.owntv.ImageHostFallbackTest" \
   --tests "tv.own.owntv.features.shell.components.VodBackgroundArtTest" \
   :app:assembleStandardRelease
 echo "APK: $PWD/app/build/outputs/apk/standard/release/app-standard-release.apk"

@@ -19,6 +19,10 @@
 # category protocol: Stable protocol or comparison identifier.
 # category technical: Reviewed non-user-facing technical literal.
 
+1	log	app/src/main/java/tv/own/owntv/ImageHostFallback.kt	$HOST answered with a web page instead of a picture
+1	url	app/src/main/java/tv/own/owntv/ImageHostFallback.kt	https://8.8.8.8/dns-query
+1	url	app/src/main/java/tv/own/owntv/ImageHostFallback.kt	image.tmdb.org
+1	protocol	app/src/main/java/tv/own/owntv/ImageHostFallback.kt	text
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	BgImage
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	OwnTVHome
 1	compiler	app/src/main/java/tv/own/owntv/MainActivity.kt	RememberReturnType
