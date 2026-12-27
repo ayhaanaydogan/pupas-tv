@@ -153,8 +153,6 @@ fun MoviesScreen(
     sectionTitle: String? = null,
     /** TV build: drop the focused title's hero (Local), so the search row sits right under the header. */
     showTitleHero: Boolean = true,
-    /** TV build: Local's videos have no backdrop of their own, so their cover (a still) stands in. */
-    coverAsBackdrop: Boolean = false,
 ) {
     val sectionName = sectionTitle ?: stringResource(R.string.common_nav_movies)
     val vm: MovieViewModel = koinViewModel()
@@ -616,7 +614,6 @@ fun MoviesScreen(
         // Horizontal geometry is a fraction of the mockup's 1920 width, so every zoom reflows.
         val screenW = maxWidth
         fun fx(px: Int) = screenW * (px / 1920f)
-        val backdropArt = titleInfo?.backdropUrl ?: titleInfo?.posterUrl?.takeIf { coverAsBackdrop }
         if (cinematic) {
             val heroH = when {
                 !showTitleHero -> 0.mpx
@@ -625,7 +622,7 @@ fun MoviesScreen(
             }
             val toolTop = 122.mpx + heroH
             Box(Modifier.fillMaxSize().then(if (categoriesOpen) Modifier.graphicsLayer { alpha = 0.36f } else Modifier)) {
-                VodCinematicBackdrop(backdropArt, series = false, Modifier.align(Alignment.TopEnd))
+                VodCinematicBackdrop(titleInfo?.backgroundArt, series = false, Modifier.align(Alignment.TopEnd))
                 VodHeader(
                     section = sectionName, category = headerLabel, count = vodCount(false, count),
                     showChevron = true, modifier = Modifier.padding(start = fx(84), top = 52.mpx).width(fx(900)),
@@ -732,7 +729,7 @@ fun MoviesScreen(
                 )
             }
             // TV build: the focused title's backdrop large behind the page, as Local (Cinematic) draws it.
-            if (!locked) VodCinematicBackdrop(backdropArt, series = false, Modifier.align(Alignment.TopEnd))
+            if (!locked) VodCinematicBackdrop(titleInfo?.backgroundArt, series = false, Modifier.align(Alignment.TopEnd))
             if (!locked) {
                 VodHeader(
                     section = sectionName, category = headerLabel, count = vodCount(false, count),

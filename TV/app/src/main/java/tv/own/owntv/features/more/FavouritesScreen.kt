@@ -42,7 +42,7 @@ fun FavouritesScreen(
     val info = tv.own.owntv.features.shell.components.rememberTitleInfo(focusedMovie, focusedSeries)
     Box(modifier) {
         if (info != null) {
-            tv.own.owntv.features.shell.components.VodCinematicBackdrop(info.backdropUrl, series = focusedSeries != null, Modifier.align(Alignment.TopEnd))
+            tv.own.owntv.features.shell.components.VodCinematicBackdrop(info.backgroundArt, series = focusedSeries != null, Modifier.align(Alignment.TopEnd))
             tv.own.owntv.features.shell.components.VodDetailsPanel(
                 info = info,
                 hints = listOf(

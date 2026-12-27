@@ -1320,7 +1320,6 @@ fun OwnTVShell(
                                 onEntryHook = { vodEntry = it },
                                 sectionTitle = if (selectedSection == MainSection.MAC) stringResource(R.string.common_nav_mac) else null,
                                 showTitleHero = selectedSection != MainSection.MAC,
-                                coverAsBackdrop = selectedSection == MainSection.MAC,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

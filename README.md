@@ -9,7 +9,7 @@ Customised build of the [OwnTV](https://github.com/ahXN00/OwnTV) Android TV app,
 | `mac-tv-media` | Serves a Mac folder to the TV over HTTP | |
 
 This is a modified version: the source was changed between 2026-10 and 2026-12-27.
-It is the source of release `v5.1.0-tv5`.
+It is the source of release `v5.1.0-tv6`.
 
 ## Download
 

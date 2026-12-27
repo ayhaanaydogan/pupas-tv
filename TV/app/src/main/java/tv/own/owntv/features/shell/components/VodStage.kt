@@ -104,7 +104,7 @@ import tv.own.owntv.ui.theme.stageText
 internal data class VodTitleInfo(
     val title: String,
     val logoUrl: String?,
-    /** The Cinematic backdrop; never a poster stretched to 1400 wide. */
+    /** The title's own wide backdrop, when it has one. */
     val backdropUrl: String?,
     val posterUrl: String?,
     val year: Int?,
@@ -114,7 +114,10 @@ internal data class VodTitleInfo(
     val tags: List<String>,
     val plot: String?,
     val cast: List<CastMember>,
-)
+) {
+    /** TV build: what is drawn behind the page; without a backdrop (no TMDB match) the cover stands in. */
+    val backgroundArt: String? get() = backdropUrl?.takeIf { it.isNotBlank() } ?: posterUrl?.takeIf { it.isNotBlank() }
+}
 
 /** A rating as the mockup writes it: one decimal, in the user's number format ("8.4", "8,4"). */
 internal fun vodRating(rating: Double): String = String.format(Locale.getDefault(), "%.1f", rating)

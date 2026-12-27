@@ -400,7 +400,7 @@ fun HomeScreen(
             (shownKeep as? HeroItem.MovieHero)?.movie, (shownKeep as? HeroItem.SeriesHero)?.series,
         )
         if (detailsInfo != null) {
-            tv.own.owntv.features.shell.components.VodCinematicBackdrop(detailsInfo.backdropUrl, series = shownKeep is HeroItem.SeriesHero, Modifier.align(Alignment.TopEnd))
+            tv.own.owntv.features.shell.components.VodCinematicBackdrop(detailsInfo.backgroundArt, series = shownKeep is HeroItem.SeriesHero, Modifier.align(Alignment.TopEnd))
             tv.own.owntv.features.shell.components.VodDetailsPanel(
                 info = detailsInfo,
                 hints = listOf(
