@@ -3893,7 +3893,6 @@
 1	log	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	${surface.name}:${mediaType.name}:$groupId
 1	log	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	%02x
 1	technical	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	/tv.m3u
-1	technical	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	Ayhan
 1	log	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	OwnTVHome
 1	log	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	RestrictedApi
 1	log	core/src/main/java/tv/own/owntv/core/tv/TvHomeRepository.kt	SHA-256

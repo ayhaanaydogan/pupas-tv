@@ -19,6 +19,7 @@ import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.model.MediaType
 import java.nio.ByteBuffer
 import java.security.MessageDigest
+import tv.own.owntv.core.database.entity.ProfileEntity
 
 class LauncherRecommendationPlanner(
     private val sourceDao: SourceDao,
@@ -121,8 +122,8 @@ class LauncherRecommendationPlanner(
         out.sortedByDescending { it.lastEngagementAt }.take(CONTINUATION_MAX_ITEMS)
     }
 
-    /** TV build: the id of the profile called [name], or null. */
-    suspend fun profileIdNamed(name: String): Long? = profileDao.getAllOnce().firstOrNull { it.name == name }?.id
+    /** TV build: the id of the profile the TV home screen rows belong to, or null. See [launcherOwner]. */
+    suspend fun launcherOwnerId(): Long? = launcherOwner(profileDao.getAllOnce())?.id
 
     /**
      * TV build: true when the item's category is adult by name, whatever the profile allows — the
@@ -280,3 +281,10 @@ class LauncherRecommendationPlanner(
     private fun sha256Bytes(value: String): ByteArray =
         MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8))
 }
+
+/**
+ * TV build: the oldest profile without a PIN. Its viewing is what the TV home screen rows show; a
+ * locked profile's never is, so with every profile locked nothing is shown.
+ */
+internal fun launcherOwner(profiles: List<ProfileEntity>): ProfileEntity? =
+    profiles.filter { it.pinHash == null }.minByOrNull { it.id }

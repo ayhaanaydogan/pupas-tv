@@ -8,7 +8,7 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 export KEYSTORE_FILE="$HOME/Documents/GitHub/Projeler/TV-signing/tv-release.jks" KEY_ALIAS=tv
 export KEYSTORE_PASSWORD="$(security find-generic-password -s tv-apk-keystore -a tv-release -w)"
 export KEY_PASSWORD="$KEYSTORE_PASSWORD"
-export VERSION_NAME="${VERSION_NAME:-5.1.0-tv2}"
+export VERSION_NAME="${VERSION_NAME:-5.1.0-tv3}"
 ./gradlew --no-daemon -Powntv.corePath="$HOME/Documents/GitHub/Projeler/TV-Core" \
   :app:testStandardDebugUnitTest \
   --tests "tv.own.owntv.features.profiles.ProfileLaunchGateTest" \

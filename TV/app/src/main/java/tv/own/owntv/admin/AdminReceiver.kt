@@ -32,7 +32,7 @@ import java.io.File
  *   adb shell cat /sdcard/Android/data/tv.own.owntv/files/admin/result.json
  *
  * command.json (ids are the provider's own: Xtream category_id, stream_id, series_id):
- *   { "profile": "Ayhan", "sourceUrlContains": "iptv.example",
+ *   { "profile": "Profile 1", "sourceUrlContains": "iptv.example",
  *     "hideCategories": { "LIVE": ["12"], "MOVIE": [], "SERIES": [] },
  *     "showCategories": { ... },
  *     "favorites": { "MOVIE": ["48211"], "SERIES": ["903"] },

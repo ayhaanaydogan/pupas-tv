@@ -17,7 +17,7 @@ class MacLibraryTest {
 
     @Test
     fun `provider playlists are not the Mac library`() {
-        assertFalse(source("http://iptv.example.com:8080").isMacLibrary())
+        assertFalse(source("http://iptv.example:8080").isMacLibrary())
         assertFalse(source("http://example.com/get.php?type=m3u_plus").isMacLibrary())
         assertFalse(source("http://example.com/mytv.m3u").isMacLibrary())
     }

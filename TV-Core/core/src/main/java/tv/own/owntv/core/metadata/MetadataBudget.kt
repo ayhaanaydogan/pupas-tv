@@ -137,7 +137,7 @@ class MetadataBudget(
     }
 
     companion object {
-        // Pupas fork: the default Worker's TMDB key is ours, so the shared-pool ceilings are lifted.
+        // TV build: the default Worker's TMDB key is ours, so the shared-pool ceilings are lifted.
         /** Generous: short bursts are legitimate (Trending rebuild, scrolling an episode list). */
         const val LIMIT_MINUTE = 1_000_000
 

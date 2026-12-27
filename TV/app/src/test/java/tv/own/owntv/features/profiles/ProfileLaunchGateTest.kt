@@ -95,21 +95,21 @@ class ProfileLaunchGateTest {
 
     @Test
     fun `auto launch enters the last active profile when it is unlocked`() {
-        val ayhan = fakeProfile(1L)
+        val first = fakeProfile(1L)
         val other = fakeProfile(3L)
         val sistem = fakeProfile(2L).copy(pinHash = "locked")
-        assertEquals(3L, autoLaunchProfile(listOf(ayhan, sistem, other), activeProfileId = 3L)?.id)
-        assertEquals(1L, autoLaunchProfile(listOf(ayhan, sistem, other), activeProfileId = 1L)?.id)
+        assertEquals(3L, autoLaunchProfile(listOf(first, sistem, other), activeProfileId = 3L)?.id)
+        assertEquals(1L, autoLaunchProfile(listOf(first, sistem, other), activeProfileId = 1L)?.id)
     }
 
     @Test
     fun `auto launch never enters a locked last profile and falls back to the first unlocked`() {
-        val ayhan = fakeProfile(1L)
+        val first = fakeProfile(1L)
         val sistem = fakeProfile(2L).copy(pinHash = "locked")
-        assertEquals(1L, autoLaunchProfile(listOf(sistem, ayhan), activeProfileId = 2L)?.id)
+        assertEquals(1L, autoLaunchProfile(listOf(sistem, first), activeProfileId = 2L)?.id)
         // A stale or unknown active id also falls back to the first unlocked profile.
-        assertEquals(1L, autoLaunchProfile(listOf(ayhan, sistem), activeProfileId = 99L)?.id)
-        assertEquals(1L, autoLaunchProfile(listOf(ayhan, sistem), activeProfileId = null)?.id)
+        assertEquals(1L, autoLaunchProfile(listOf(first, sistem), activeProfileId = 99L)?.id)
+        assertEquals(1L, autoLaunchProfile(listOf(first, sistem), activeProfileId = null)?.id)
     }
 
     @Test

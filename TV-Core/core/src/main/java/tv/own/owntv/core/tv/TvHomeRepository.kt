@@ -91,9 +91,6 @@ class TvHomeRepository(
         private const val RECENT_LIVE_REFRESH_INTERVAL_MS = 5_000L
         private const val RECENT_LIVE_CHANNEL_GROUP_ID = 0L
         private const val RECENT_LIVE_CHANNEL_STABLE_KEY = "recent-live"
-
-        /** TV build: the one profile whose viewing the TV home screen row shows. */
-        private const val LAUNCHER_PROFILE_NAME = "Ayhan"
     }
 
     private fun logD(message: String) {
@@ -118,12 +115,12 @@ class TvHomeRepository(
         }
         mutex.withLock {
             logD("refreshProfile profile=$profileId publishing Watch Next and Recent Live rows")
-            // TV build: both of the TV's rows carry LAUNCHER_PROFILE_NAME's viewing only; any other
-            // profile's Watch Next entries are taken off the system row.
-            val owner = launcherPlanner.profileIdNamed(LAUNCHER_PROFILE_NAME)
+            // TV build: both of the TV's rows carry the launcher owner's viewing only; any other
+            // profile's entries are taken off both (the owner changes when a PIN is set or removed).
+            val owner = launcherPlanner.launcherOwnerId()
             for (other in launcherPlanner.allProfileIds()) {
                 if (other == owner) continue
-                tvProviderProgramDao.getAllForProfile(other).filter { it.surface == TvProviderSurface.WATCH_NEXT }.forEach {
+                tvProviderProgramDao.getAllForProfile(other).forEach {
                     deletePlatformRow(it)
                     tvProviderProgramDao.delete(other, it.surface, it.mediaType, it.groupId)
                 }
@@ -151,8 +148,8 @@ class TvHomeRepository(
             return@withContext
         }
         logD("publishMovieProgress profile=$profileId movieId=$movieId positionMs=$positionMs durationMs=$durationMs")
-        // TV build: only LAUNCHER_PROFILE_NAME's viewing reaches the TV, never an adult category.
-        if (profileId != launcherPlanner.profileIdNamed(LAUNCHER_PROFILE_NAME)) return@withContext
+        // TV build: only the launcher owner's viewing reaches the TV, never an adult category.
+        if (profileId != launcherPlanner.launcherOwnerId()) return@withContext
         if (launcherPlanner.isAdultCategory(movieDao.getById(movieId)?.categoryId)) return@withContext
         mutex.withLock { syncMovie(profileId, movieId, positionMs, durationMs) }
     }
@@ -165,7 +162,7 @@ class TvHomeRepository(
         }
         logD("publishEpisodeProgress profile=$profileId episodeId=$episodeId positionMs=$positionMs durationMs=$durationMs")
         // TV build: as publishMovieProgress.
-        if (profileId != launcherPlanner.profileIdNamed(LAUNCHER_PROFILE_NAME)) return@withContext
+        if (profileId != launcherPlanner.launcherOwnerId()) return@withContext
         val show = seriesDao.getEpisodeById(episodeId)?.let { seriesDao.getSeriesById(it.seriesId) }
         if (launcherPlanner.isAdultCategory(show?.categoryId)) return@withContext
         mutex.withLock { syncEpisode(profileId, episodeId, positionMs, durationMs) }
@@ -212,11 +209,11 @@ class TvHomeRepository(
 
     /**
      * TV build: the app's row on the TV home screen. It used to list recent live channels for whichever
-     * profile was active; it now lists what [LAUNCHER_PROFILE_NAME] is in the middle of watching (films
+     * profile was active; it now lists what the launcher owner is in the middle of watching (films
      * and episodes, newest first), never another profile's and never anything in an adult category.
      */
     private suspend fun refreshRecentLiveLocked(requestedProfileId: Long, allowBrowsableRequest: Boolean, force: Boolean = false) {
-        val profileId = launcherPlanner.profileIdNamed(LAUNCHER_PROFILE_NAME) ?: return
+        val profileId = launcherPlanner.launcherOwnerId() ?: return
         val channelRow = ensureRecentLiveChannel(profileId, allowBrowsableRequest)
         val channelId = channelRow.providerProgramId ?: return
         val now = System.currentTimeMillis()
